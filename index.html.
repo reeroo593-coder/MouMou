@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MouMou ❤️</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(145deg, #fce4ec, #f8d7e8, #fff0e6);
+
+  color: #783d53;
+
+  overflow-x: hidden;
+
+}
+
+.page {
+
+  min-height: 100vh;
+
+  display: none;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  padding: 28px;
+
+  animation: appear 1s ease;
+
+}
+
+.page.active { display: flex; }
+
+@keyframes appear {
+
+  from { opacity: 0; transform: translateY(15px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+h1 { font-size: 35px; }
+
+p { font-size: 22px; line-height: 1.9; }
+
+.heart {
+
+  font-size: 65px;
+
+  animation: beat 1s infinite;
+
+}
+
+@keyframes beat {
+
+  50% { transform: scale(1.2); }
+
+}
+
+button {
+
+  border: none;
+
+  border-radius: 30px;
+
+  padding: 14px 30px;
+
+  margin-top: 25px;
+
+  background: #c65b83;
+
+  color: white;
+
+  font-size: 19px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px #c65b8344;
+
+}
+
+button:active { transform: scale(.96); }
+
+.card {
+
+  background: #ffffffbb;
+
+  border-radius: 25px;
+
+  padding: 25px;
+
+  max-width: 420px;
+
+  width: 100%;
+
+  box-shadow: 0 8px 30px #a45b7330;
+
+}
+
+.photo {
+
+  width: 100%;
+
+  max-width: 390px;
+
+  border-radius: 20px;
+
+  margin-top: 15px;
+
+  box-shadow: 0 5px 20px #a45b7340;
+
+}
+
+.floating {
+
+  position: fixed;
+
+  bottom: -30px;
+
+  font-size: 22px;
+
+  animation: float 7s linear infinite;
+
+  pointer-events: none;
+
+}
+
+@keyframes float {
+
+  to {
+
+    transform: translateY(-110vh) rotate(360deg);
+
+    opacity: 0;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="page active" id="page1">
+
+  <div class="heart">❤️</div>
+
+  <h1>محمود.. يا نن عيني</h1>
+
+  <p>عندي ليك مفاجأة صغيرة يا MouMou 🥹</p>
+
+  <button onclick="nextPage(2)">افتح المفاجأة ❤️</button>
+
+</section>
+
+<section class="page" id="page2">
+
+  <div class="card">
+
+    <div class="heart">💗</div>
+
+    <h1>رسالة ليك</h1>
+
+    <p>وحشتني أوي يا نن عيني ❤️</p>
+
+  </div>
+
+  <button onclick="nextPage(3)">كمّل يا حبيبي</button>
+
+</section>
+
+<section class="page" id="page3">
+
+  <div class="card">
+
+    <div class="heart">💕</div>
+
+    <p>وجودك في حياتي من أجمل الحاجات اللي حصلتلي.</p>
+
+  </div>
+
+  <button onclick="nextPage(4)">في حاجة كمان ❤️</button>
+
+</section>
+
+<section class="page" id="page4">
+
+  <div class="card">
+
+    <h1>أحلى ذكرى ❤️</h1>
+
+    <img class="photo" src="photo.jpg" alt="صورتنا مع بعض">
+
+    <p>الصورة دي بحبها أوي ويارب نفضل سوا علطول ♥️</p>
+
+    <div class="heart">❤️</div>
+
+    <p>بحبك يا MouMou</p>
+
+  </div>
+
+</section>
+
+<script>
+
+function nextPage(number) {
+
+  document.querySelectorAll('.page').forEach(page => {
+
+    page.classList.remove('active');
+
+  });
+
+  document.getElementById('page' + number).classList.add('active');
+
+  window.scrollTo(0, 0);
+
+}
+
+function createHeart() {
+
+  const heart = document.createElement('div');
+
+  heart.className = 'floating';
+
+  heart.innerHTML = '❤️';
+
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  heart.style.animationDuration =
+
+    (5 + Math.random() * 4) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+
+}
+
+setInterval(createHeart, 900);
+
+</script>
+
+</body>
+
+</html>
